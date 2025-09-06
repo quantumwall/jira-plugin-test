@@ -55,7 +55,7 @@ function renderDialog() {
 			</div>
 			<footer class="aui-dialog2-footer">
 				<div class="aui-dialog2-footer-actions">
-					<button id="tl-close-button" class="aui-button aui-button-link">${AJS.I18n.getText("tl.button.close")}</button>
+					<button id="tl-close-button" class="aui-button aui-button-link" onClick="closeDialog()">${AJS.I18n.getText("tl.button.close")}</button>
 				</div>
 			</footer>
 		</section>
@@ -65,7 +65,6 @@ function renderDialog() {
 	jQuery("body").append(dialogHtml);
 
 	AJS.dialog2("#tl-user-dialog").show();
-
 	// init select element
 	jQuery("#tl-user-select").select2();
 
@@ -195,11 +194,7 @@ function assignUser() {
  *
  * @function
  */
-AJS.toInit(function () {
-	// handle close button
-	AJS.$("#tl-close-button").click(function (e) {
-		e.preventDefault();
-		AJS.dialog2("#tl-user-dialog").hide();
-	});
-});
+function closeDialog() {
+    AJS.dialog2("#tl-user-dialog").hide();
+}
 
