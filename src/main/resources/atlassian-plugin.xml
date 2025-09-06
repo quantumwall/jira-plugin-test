@@ -1,0 +1,41 @@
+<atlassian-plugin key="${atlassian.plugin.key}" name="${project.name}" plugins-version="2">
+    <plugin-info>
+        <description>${project.description}</description>
+        <version>${project.version}</version>
+        <vendor name="${project.organization.name}" url="${project.organization.url}" />
+        <param name="plugin-icon">images/pluginIcon.png</param>
+        <param name="plugin-logo">images/pluginLogo.png</param>
+    </plugin-info>
+
+    <!-- add our i18n resource -->
+    <resource type="i18n" name="i18n" location="jira-plugin-test"/>
+
+    <rest key="test-plugin-rest" path="/test-rest" version="1.0" name="Test Plugin Rest">
+        <description>Provides rest services</description>
+    </rest>
+
+    <web-panel key="tl-test-panel"
+               location="atl.jira.view.issue.right.context"
+               weight="100">
+        <label key="tl.test"/>
+        <resource name="view" type="velocity" location="/templates/my-web-panel.vm"/>
+    </web-panel>
+    
+    <!-- add our web resources -->
+    <web-resource key="jira-plugin-test-resources" name="jira-plugin-test Web Resources">
+        <dependency>com.atlassian.auiplugin:ajs</dependency>
+        
+        <resource type="download" name="jira-plugin-test.css" location="/css/jira-plugin-test.css"/>
+        <resource type="download" name="jira-plugin-test.js" location="/js/jira-plugin-test.js"/>
+        <resource type="download" name="test-button.js" location="js/test-button.js"/>
+        <resource type="download" name="images/" location="/images"/>
+
+        <dependency>com.atlassian.auiplugin:aui-select2</dependency>
+        <context>jira.view.issue</context>
+
+        <transformation extension="js">
+            <transformer key="jsI18n"/>
+        </transformation>
+    </web-resource>
+    
+</atlassian-plugin>
